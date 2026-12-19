@@ -377,7 +377,7 @@ export function createCollectionStore<
     renderItem: (item) => chain(registerItem(item), mergeRenderedItem(item)),
 
     item: (id) => {
-      if (!id) return null;
+      if (id == null) return null;
       // Avoid an overlay lookup when there are no live registrations.
       if (!registeredItems.size) {
         return controlledItems.get(id) ?? null;

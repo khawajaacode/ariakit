@@ -146,7 +146,7 @@ export function createTabStore({
     sync(tab, ["moves"], () => {
       const { activeId, selectOnMove } = tab.getState();
       if (!selectOnMove) return;
-      if (!activeId) return;
+      if (activeId == null) return;
       const tabItem = composite.item(activeId);
       if (!isEnabledTab(tabItem)) return;
       tab.setState("selectedId", tabItem.id);
@@ -210,10 +210,10 @@ export function createTabStore({
       if (!tabs.length) return;
       return sync(panels, ["renderedItems"], (state) => {
         const items = state.renderedItems;
-        const hasOrphanPanels = items.some((panel) => !panel.tabId);
+        const hasOrphanPanels = items.some((panel) => panel.tabId == null);
         if (!hasOrphanPanels) return;
         items.forEach((panel, i) => {
-          if (panel.tabId) return;
+          if (panel.tabId != null) return;
           const tabItem = tabs[i];
           if (!tabItem) return;
           panels.renderItem({ ...panel, tabId: tabItem.id });
