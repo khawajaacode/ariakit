@@ -256,6 +256,21 @@ test("subscribes to selected state changes", () => {
   expect(calls).toEqual([[1, 0]]);
 });
 
+test("runs cleanup when a listener unsubscribes itself", () => {
+  const store = createStore({ count: 0 });
+  const cleanup = vi.fn();
+  let stop = () => {};
+
+  stop = subscribe(store, ["count"], () => {
+    stop();
+    return cleanup;
+  });
+
+  store.setState("count", 1);
+
+  expect(cleanup).toHaveBeenCalledOnce();
+});
+
 test("subscribes to NaN state keys on all listener paths", () => {
   const getCalls = (forceSlowPath = false) => {
     const key = Number.NaN;

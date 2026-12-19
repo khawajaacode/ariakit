@@ -336,7 +336,11 @@ function notifyStoreListener<S extends State>(
   }
   const result = listener(state, prevState);
   if (result) {
-    setListenerCleanup(group, listener, result);
+    if (group.listeners.has(listener)) {
+      setListenerCleanup(group, listener, result);
+    } else {
+      result();
+    }
   }
 }
 
