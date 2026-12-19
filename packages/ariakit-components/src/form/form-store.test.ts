@@ -19,6 +19,26 @@ test("gets and sets nested values with array and object paths", () => {
   });
 });
 
+test("preserves sibling values when setting a numeric object key", () => {
+  const store = createFormStore({});
+
+  store.setValue("answers.title", "Survey");
+  store.setValue("answers.0", "Yes");
+
+  expect(store.getState().values).toEqual({
+    answers: { title: "Survey", 0: "Yes" },
+  });
+});
+
+test("does not spread string characters when setting a numeric key", () => {
+  const store = createFormStore({});
+
+  store.setValue("answers", "Survey");
+  store.setValue("answers.0", "Yes");
+
+  expect(store.getState().values).toEqual({ answers: ["Yes"] });
+});
+
 test("supports numeric array path segments at runtime", () => {
   const store = createFormStore({});
 

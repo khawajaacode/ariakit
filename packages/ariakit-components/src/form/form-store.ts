@@ -165,6 +165,9 @@ function setPath<T extends FormStoreValues | unknown[]>(
       copy[index] = result;
       return copy as T;
     }
+    if (values && typeof values === "object") {
+      return setObjectValue(values, key, result);
+    }
     const nextValues = [] as unknown as T;
     nextValues[index as keyof T] = result as T[keyof T];
     return nextValues;
