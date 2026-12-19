@@ -314,3 +314,22 @@ test.each(pendingOperations)(
     expect(isPending()).toBe(false);
   },
 );
+
+test("removeValue ignores indexes outside the array", () => {
+  const store = createFormStore({});
+
+  store.pushValue("tags", "one");
+  store.pushValue("tags", "two");
+
+  store.removeValue("tags", 2);
+  expect(store.getValue("tags")).toEqual(["one", "two"]);
+
+  store.removeValue("tags", 5);
+  expect(store.getValue("tags")).toEqual(["one", "two"]);
+
+  store.removeValue("tags", -1);
+  expect(store.getValue("tags")).toEqual(["one", "two"]);
+
+  store.removeValue("tags", 1);
+  expect(store.getValue("tags")).toEqual(["one", null]);
+});
